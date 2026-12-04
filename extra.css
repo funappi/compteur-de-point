@@ -1,0 +1,74 @@
+/* navbar */
+.nav{display:flex;gap:4px;background:var(--panel2);border-radius:16px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:1 0 auto;min-width:64px;border:0;background:transparent;border-radius:12px;padding:7px 8px;color:var(--mute);font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current="page"]{background:var(--acc);color:var(--onacc)}
+.nav button.pay{color:var(--acc2)}
+.nav button.pay[aria-current="page"]{background:var(--acc2);color:#1b1305}
+.phone .nav{position:sticky;bottom:0;z-index:5;box-shadow:0 -8px 20px -10px #0008}
+/* paramètres segmentés */
+.segnav{display:flex;gap:6px;flex-wrap:wrap}
+.seg{display:flex;flex-direction:column;gap:18px}
+.seg[hidden]{display:none}
+/* bannière de message */
+.bnr{position:absolute;top:10px;left:10px;right:10px;z-index:30;background:var(--acc2);color:#1b1305;border-radius:14px;padding:10px 14px;font-weight:800;box-shadow:0 10px 30px -8px #000a;animation:enter .35s}
+.bnr small{display:block;font-weight:600;opacity:.75}
+.bnr[hidden]{display:none}
+/* boutique */
+.shop{display:flex;flex-direction:column;gap:10px}
+.deal{background:var(--panel2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.deal h4{margin:0;font-family:var(--f-d);font-size:16px}
+.deal p{margin:0;color:var(--mute);font-size:13px}
+.pct{display:flex;gap:6px;flex-wrap:wrap}
+.pct button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 10px;font-weight:700;font-size:13px}
+.pct button[aria-pressed="true"]{background:var(--acc2);color:#1b1305;border-color:transparent}
+.price{font-family:var(--f-d);font-weight:800;color:var(--acc2)}
+.wallet{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);border:1px dashed var(--acc2);border-radius:14px;padding:8px 12px;font-size:13px}
+.crown{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#d9b878;color:#3a2a10}
+/* mini-jeux */
+.gamebar{display:flex;gap:6px;flex-wrap:wrap}
+.gcv{width:100%;border-radius:16px;background:var(--bg);border:2px solid var(--line);touch-action:none;display:block}
+.gscore{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px;flex-wrap:wrap}
+.gscore b{font-family:var(--f-d);font-size:20px;color:var(--acc2)}
+/* éditeur de titres */
+.tcard{background:var(--panel2);border-radius:14px;padding:10px 12px}
+.tcard summary{cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.tent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;margin-top:8px;align-items:end}
+.tent label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mute)}
+.tent input{background:var(--bg);width:100%}
+@media(max-width:520px){.tent{grid-template-columns:1fr 1fr}}
+.prop{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:8px 10px}
+/* fin de partie */
+.endbox{background:var(--panel);border:2px solid var(--acc2);border-radius:22px;padding:18px;max-width:380px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.endbox h3{margin:0;font-family:var(--f-d);font-size:22px;color:var(--acc2)}
+.endbox h4{margin:6px 0 2px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.endrow{display:flex;justify-content:space-between;gap:8px;background:var(--panel2);border-radius:10px;padding:6px 10px;font-weight:600}
+.gen{display:flex;flex-direction:column;gap:8px}
+/* ambiance sur toute l'interface */
+[data-skin="foret"] .nav,[data-skin="foret"] .dev{border-radius:26px 10px 26px 10px}
+[data-skin="foret"] .btn.pri,[data-skin="foret"] .tag{border-radius:14px 4px 14px 4px}
+[data-skin="urbain"] .dev{border-radius:4px;border-style:dashed}
+[data-skin="urbain"] .tag,[data-skin="urbain"] .brand,[data-skin="urbain"] .nav button{font-family:'Rubik Spray Paint',cursive;letter-spacing:.03em}
+[data-skin="edison"] .dev{box-shadow:inset 0 0 40px -18px #ffb347}
+[data-skin="edison"] .tag,[data-skin="edison"] .brand{text-shadow:0 0 10px #ffb34788}
+[data-skin="led"] .dev{background:#0d0404}
+[data-skin="led"] .nav button[aria-current="page"],[data-skin="led"] .btn.pri,[data-skin="led"] .tag{background:#ff3b30;color:#fff}
+[data-skin="donjon"] .brand,[data-skin="donjon"] .nav button,[data-skin="donjon"] h3,[data-skin="donjon"] h4{font-family:'Cinzel Decorative',serif}
+[data-skin="donjon"] .dev{box-shadow:inset 0 0 0 4px color-mix(in srgb,#c9a35b 30%,transparent)}
+[data-skin="neon"] .dev{box-shadow:0 0 30px -12px var(--acc),inset 0 0 30px -20px var(--acc)}
+[data-skin="neon"] .brand,[data-skin="neon"] .tag{text-shadow:0 0 10px var(--acc)}
+[data-skin="pixel"] .nav,[data-skin="pixel"] .deal,[data-skin="pixel"] .card,[data-skin="pixel"] .calc,[data-skin="pixel"] .nav button,[data-skin="pixel"] .gcv,[data-skin="pixel"] .opt{border-radius:0}
+[data-skin="pixel"] .brand,[data-skin="pixel"] .nav button,[data-skin="pixel"] .tag{font-family:'Press Start 2P',monospace;font-size:10px}
+/* calculatrice : symbole sélectionné */
+.calc{transition:background .25s,box-shadow .25s}
+.calc[data-op="+"],.op[data-op="+"]{--opc:#22c55e}
+.calc[data-op="-"],.op[data-op="-"]{--opc:#ef4444}
+.calc[data-op="*"],.op[data-op="*"]{--opc:#f5b301}
+.calc[data-op="/"],.op[data-op="/"]{--opc:#a855f7}
+.calc[data-op="+"],.calc[data-op="-"],.calc[data-op="*"],.calc[data-op="/"]{background:color-mix(in srgb,var(--opc) 16%,var(--panel2));box-shadow:inset 0 0 0 2px var(--opc),0 0 22px -8px var(--opc)}
+.calc[data-op="+"] input[type=text],.calc[data-op="-"] input[type=text],.calc[data-op="*"] input[type=text],.calc[data-op="/"] input[type=text]{border-color:var(--opc);color:var(--opc)}
+.op{transition:transform .15s,background .2s,box-shadow .2s}
+.calc .op[aria-pressed="true"]:not(:disabled){background:var(--opc);color:#fff;transform:scale(1.04);box-shadow:0 0 0 2px var(--panel2),0 0 0 3px var(--opc)}
+.calc .op[data-op="*"][aria-pressed="true"]:not(:disabled){color:#1b1305}
+.calc input[type=text]:focus-visible{outline:none}
