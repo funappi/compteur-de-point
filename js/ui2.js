@@ -21,10 +21,9 @@ const PRESET_LISTS={
 };
 const cloneL=l=>JSON.parse(JSON.stringify(l));
 S.set.lists=cloneL(PRESET_LISTS.corse);
-S.set.appMode='host';S.set.shop=true;S.set.games={jump:true,run:true,bottle:true,cook:true};
+S.set.appMode='host';S.set.shop=false;S.set.games={jump:true,run:true,bottle:true,cook:true};
 S.set.moneyOn=true;S.props=[];S.gSkin='';S.seg='gen';S.gtab='podium';S.ended=false;S.banner=null;
 S.wallet={};S.mg={jump:{},run:{},bottle:{},cook:{}};S.crown={};S.gHideEv={};
-[['f'],['m'],['i'],['f'],['m']].forEach((g,i)=>{S.players[i].gender=g[0]});
 const SLOT_NAMES={r1:'1er',r2:'2e',r3:'3e',mid:'Milieu',last:'Dernier',mirac:'Miraculé',coup:'Coup d’État',rat:'Rat race',bouf:'Roi bouffon'};
 const SLOT_ORDER=['r1','r2','r3','mid','last','mirac','coup','rat','bouf'];
 

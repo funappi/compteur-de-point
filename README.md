@@ -1,30 +1,53 @@
 # Compteur de points
 
-Mini appli pour compter les points en direct pendant un jeu (Donjons & Dragons, soirée jeux de société…), avec classement animé façon Kahoot.
+Appli web (PWA) pour compter les points en direct pendant un jeu : soirée jeux de société, Donjons & Dragons, etc. Classement animé façon Kahoot.
 
 **👉 [Ouvrir l'appli](https://funappi.github.io/compteur-de-point/)**
 
 https://funappi.github.io/compteur-de-point/
 
-## Ce que ça fait
+## Utilisation
 
-- Un hôte compte les points ; les invités rejoignent via le QR code et voient le classement en direct.
-- Plusieurs champs par joueur (ex. PV, Force, Dextérité… pour D&D), ajout, retrait et renommage libres.
-- Calculatrice rapide : on tape `+5`, `-10`, `*2` ou `/2`, sur un ou plusieurs joueurs à la fois.
-- Les invités peuvent proposer des changements, l'hôte valide ou refuse.
-- Classement animé, journal des points (récents, gagnés, perdus), récap vocal.
-- Mode « ragebait » : titres sous les noms, événements (coup d'État, miraculé…), réglables.
-- Thèmes de couleurs et ambiances (forêt, urbain, Edison, LED, donjon, néon, pixel).
-- Mini-jeux d'attente et options payantes de démonstration.
+- **Un seul téléphone par défaut** : vous comptez les points seul, sans rien partager.
+- **Partager** : l'icône de partage en haut ouvre un QR code. Les autres le scannent (ou ouvrent le lien) et suivent le classement sur leur téléphone. En mode « ils voient et proposent », ils peuvent proposer des changements que vous validez ou refusez.
+- **Roue crantée** : tous les réglages (général, apparence, sons et voix, titres, avancé).
+- **Barre du bas** : Classement, Joueurs, Journal, Jeux.
+- **Calculatrice** : tapez `+5`, `-10`, `*2` ou `/2` sur un ou plusieurs joueurs à la fois. Vous choisissez si la sélection reste sur le même joueur ou passe au suivant.
+- Plusieurs champs par joueur (modèle Donjons & Dragons : PV, Force, Dextérité…), journal des points, récap vocal, ragebait (titres et événements), thèmes et ambiances, mini-jeux d'attente.
+- Les options payantes sont cachées par défaut (Réglages, Avancé). Elles ne sont qu'une démonstration, sans vrai paiement.
+- La partie est enregistrée sur l'appareil : elle survit au rechargement. « Nouvelle partie » est dans Réglages, Général.
 
-## État
+## Installer sur le téléphone
 
-Version aperçu : l'écran hôte et l'écran invité sont affichés côte à côte, sans vraie synchronisation entre appareils. La version PWA (un seul téléphone par défaut, partage, installation) est en cours.
+Android : menu du navigateur, « Installer l'application ». iPhone : Partager, « Sur l'écran d'accueil ». L'appli marche ensuite en plein écran et hors ligne (hors partage).
+
+## Partage en direct
+
+Le partage utilise WebRTC avec [PeerJS](https://peerjs.com). L'hôte garde l'appli ouverte et envoie l'état de la partie aux invités. Le service gratuit de PeerJS ne sert qu'à mettre les téléphones en relation : aucune donnée de partie n'y est stockée. Il faut donc une connexion internet pour partager. Tant que le partage est actif, l'écran de l'hôte reste allumé.
+
+## Structure
+
+```
+index.html            page unique
+manifest.webmanifest  installation PWA
+sw.js                 service worker (hors ligne)
+css/                  style.css (thèmes), extra.css (ambiances), app.css (mise en page mobile)
+js/                   app.js (cœur), qr.js (générateur de QR), net.js (partage), store.js (sauvegarde), …
+icons/                favicon et icônes de l'appli
+```
+
+## Publier sur GitHub Pages
+
+Settings, Pages, branche `main`, dossier `/ (root)`. Tous les chemins sont relatifs : l'appli fonctionne dans un sous-dossier comme `/compteur-de-point/`. À chaque mise en ligne, incrémenter `VERSION` dans `sw.js` pour que les téléphones récupèrent la nouvelle version.
 
 ## Lancer en local
 
-Ouvrir `index.html` dans un navigateur, ou servir le dossier : `python3 -m http.server`.
+```
+python3 -m http.server
+```
 
-## Publication
+puis ouvrir http://localhost:8000 (le service worker demande http://localhost ou https).
 
-Hébergé avec GitHub Pages (branche `main`, dossier racine).
+## Suite prévue
+
+Paiement réel des options (Google Pay).

@@ -26,7 +26,7 @@ Games.start=(dev,id)=>{
   const name=gName(dev),sc=document.getElementById('gs-'+dev),rc=document.getElementById('gr-'+dev),hint=document.getElementById('gh-'+dev);
   rc.textContent=S.mg[id][name]||0;sc.textContent=0;
   const hooks={score:n=>{sc.textContent=n},hint:t=>{hint.textContent=t},
-    end:n=>{if(n>(S.mg[id][name]||0)){S.mg[id][name]=n;rc.textContent=n}const b=document.getElementById('gb-'+dev);if(b)b.innerHTML=boardHTML()}};
+    end:n=>{if(n>(S.mg[id][name]||0)){S.mg[id][name]=n;rc.textContent=n;if(ROLE==='guest')Net.sendMg(id,n)}const b=document.getElementById('gb-'+dev);if(b)b.innerHTML=boardHTML()}};
   Games.cur[dev]=MAKERS[id](cv,hooks)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;Games.sel[b.dataset.dev]=b.dataset.pg;Games.mount(b.dataset.dev)});
 
