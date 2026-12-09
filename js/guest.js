@@ -1,5 +1,4 @@
 /* Écran joueur : genre, réglages personnels, titres proposés */
-document.head.insertAdjacentHTML('beforeend','<style>#meSet{display:none!important}</style>');
 S.gDraft={slot:'mid',m:'',f:'',i:''};
 
 /* menu d'ambiance rapide à côté du thème */

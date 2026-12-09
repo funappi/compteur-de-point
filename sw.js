@@ -1,5 +1,5 @@
 /* Service worker : l'appli marche sans réseau. Incrémenter VERSION à chaque mise en ligne. */
-const VERSION='cpt-v1';
+const VERSION='cpt-v2';
 const SHELL=['./','index.html','manifest.webmanifest','css/style.css','css/extra.css','css/app.css',
   'js/qr.js','js/app.js','js/ui2.js','js/shop.js','js/games.js','js/games2.js','js/nav.js','js/sets.js','js/guest.js','js/end.js','js/calcfx.js','js/store.js','js/shell.js','js/net.js','js/boot.js',
   'icons/favicon.svg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];

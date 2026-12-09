@@ -1,6 +1,5 @@
 /* Paramètres segmentés (hôte) */
 const SEGS=[['gen','Général'],['app','Apparence'],['son','Sons et voix'],['tit','Titres'],['adv','Avancé']];
-document.head.insertAdjacentHTML('beforeend','<style>#persoBox{display:none!important}</style>');
 $('#segNav').innerHTML=SEGS.map(([id,l])=>`<button type="button" class="chip" data-seg="${id}">${l}</button>`).join('');
 $('#segNav').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){S.seg=b.dataset.seg;renderAll()}});
 document.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{b.dataset.lvl==='perso'?(S.set.level='perso',renderAll(true)):loadLevel(b.dataset.lvl)});
