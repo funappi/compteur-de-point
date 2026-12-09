@@ -109,12 +109,10 @@
           <h3>Ragebait</h3>
           <label class="opt"><input type="checkbox" id="sRage"><div><b>Activer le ragebait</b><span class="d">Titres, événements et récap moqueur. Chaque joueur peut masquer les titres sur son écran.</span></div></label>
           <label class="opt"><input type="checkbox" id="sRank"><div><b>Titres de rang sous les noms</b><span class="d">Les trois premiers ont un titre, le dernier aussi, les autres sont dans la foule.</span></div></label>
-          <label class="opt"><input type="checkbox" id="sCust"><div><b>Les joueurs choisissent leur titre</b><span class="d">Pour les joueurs du milieu du classement, à la place de « paysan » ou « dans la foule ».</span></div></label>
           <label class="opt"><input type="checkbox" id="sRecapR"><div><b>Récap vocal moqueur</b><span class="d">Le récap lit aussi les titres.</span></div></label>
           <div><p class="hint" style="margin-bottom:6px">Ton des titres</p>
             <div class="row2" id="lvlSet" role="group" aria-label="Ton des titres">
               <button class="chip" data-lvl="doux">Doux</button><button class="chip" data-lvl="corse">Corsé</button><button class="chip" data-lvl="sans">Sans filtre</button><button class="chip" data-lvl="perso">Personnalisé</button></div></div>
-          <div class="grid2" id="persoBox" hidden></div>
           <div class="grid2">
             <label>Suiveur si l'écart est sous (% du score du leader)<input type="number" id="pClose" min="0" max="50"></label>
             <label>Zone « moyenne » : plus ou moins (% de la moyenne)<input type="number" id="pMid" min="5" max="80"></label>
@@ -156,10 +154,6 @@
           <div class="prev" id="gPrev"></div>
         </div>
         <div id="gNote"></div>
-        <div class="me-set" id="meSet">
-          <label><input type="checkbox" id="gHide"> Masquer les titres pour moi</label>
-          <label id="gTitleRow">Mon titre <input type="text" id="gTitle" maxlength="24" placeholder="Dans la foule" aria-label="Mon titre"></label>
-        </div>
         <p class="hint">Classement en direct</p>
         <div class="board" id="boardGuest"></div>
         <p class="hint">Dernières activités</p>

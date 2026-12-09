@@ -1,5 +1,4 @@
 /* Coque : roue crantée, état vide, nouvelle partie, installation, service worker */
-const gearBtn=()=>ROLE==='guest'?$('#gGear'):$('#hGear');
 $('#hGear').onclick=()=>setTab(S.tab==='regl'?'podium':'regl');
 $('#gGear').onclick=()=>setGTab(S.gtab==='regl'?'podium':'regl');
 $('#hGear').title=$('#gGear').title='Réglages';
