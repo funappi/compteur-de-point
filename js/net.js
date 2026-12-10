@@ -1,7 +1,7 @@
 /* Partage en direct entre téléphones (WebRTC avec PeerJS).
    L'hôte garde l'appli ouverte : il envoie l'état de la partie à chaque invité et reçoit leurs demandes.
    Rien n'est stocké sur un serveur, le service de PeerJS ne sert qu'à mettre les appareils en relation. */
-const PEER_SRC=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
+const PEER_SRC=['vendor/peerjs.min.js']; // copie locale de PeerJS 1.5.4 (MIT) : plus de script tiers exécuté sur funappi.github.io
 const Net={active:false,peer:null,clients:new Map(),id:'',seen:new Set(),status:'idle',err:'',last:'',lock:null,tries:0,
   pid:null,conn:null,gotYou:false,gotState:false,prof:null,lostN:0,timer:0};
 Net.load=()=>new Promise((ok,ko)=>{if(window.Peer)return ok();let i=0;
@@ -135,9 +135,37 @@ Net.lost=()=>{if(ROLE!=='guest')return;Net.bar('Connexion perdue… reconnexion'
   if(++Net.lostN>6){Net.bar('');return Net.showMsg('L’hôte a quitté la partie ou la connexion est coupée.',true)}
   setTimeout(()=>{if(!(Net.conn&&Net.conn.open))Net.connect()},2500)};
 Net.onGuest=m=>{if(!m||typeof m!=='object')return;
-  if(m.t==='you'){Net.pid=m.pid;S.me=m.pid;Net.prof=Net.prof||{};Net.prof.pid=m.pid;try{localStorage.setItem(Net.profKey,JSON.stringify(Net.prof))}catch(e){}Net.gotYou=true;Net.ready()}
+  if(m.t==='you'){if(!/^[\w.-]{1,40}$/.test(m.pid))return;Net.pid=m.pid;S.me=m.pid;Net.prof=Net.prof||{};Net.prof.pid=m.pid;try{localStorage.setItem(Net.profKey,JSON.stringify(Net.prof))}catch(e){}Net.gotYou=true;Net.ready()}
   else if(m.t==='state'&&m.s){Net.apply(m.s);Net.gotState=true;Net.ready()}};
+/* Tout ce que l'hôte envoie est traité comme non fiable : types forcés, identifiants et couleurs vérifiés,
+   textes limités en taille. Les textes sont en plus échappés à l'affichage (esc). */
+Net.clean=s=>{
+  const id=v=>/^[\w.-]{1,40}$/.test(v)?String(v):'x',
+    num=v=>typeof v!=='boolean'&&v!==null&&v!==''&&Number.isFinite(+v)?+v:0,
+    col=v=>/^#[0-9a-f]{3,8}$/i.test(v)?v:'#888888',
+    str=v=>String(v==null?'':v).slice(0,300),
+    arr=a=>Array.isArray(a)?a.slice(0,300):[],
+    obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},
+    own=o=>Object.fromEntries(Object.entries(obj(o)).filter(([k])=>k!=='__proto__'&&k!=='constructor'&&k!=='prototype').slice(0,200));
+  s=obj(s);
+  const out={...s};
+  out.players=arr(s.players).map(p=>({...own(p),id:id(obj(p).id),name:str(obj(p).name)||'?',color:col(obj(p).color),
+    fields:arr(obj(p).fields).map(f=>({...own(f),id:id(obj(f).id),label:str(obj(f).label),value:num(obj(f).value)}))}));
+  out.log=arr(s.log).map(e=>({...own(e),id:id(obj(e).id),pid:id(obj(e).pid),name:str(obj(e).name),color:col(obj(e).color),label:str(obj(e).label),
+    src:str(obj(e).src),t:num(obj(e).t),from:num(obj(e).from),to:num(obj(e).to),d:num(obj(e).d)}));
+  out.events=Object.fromEntries(Object.entries(obj(s.events)).slice(0,100).filter(([k])=>/^[\w.-]{1,40}$/.test(k))
+    .map(([k,e])=>[k,{type:str(obj(e).type),text:str(obj(e).text),rem:num(obj(e).rem)}]));
+  out.modalQ=arr(s.modalQ).map(m=>({...own(m),k:id(obj(m).k),text:str(obj(m).text),name:str(obj(m).name),from:num(obj(m).from),to:num(obj(m).to)}));
+  out.notes=Object.fromEntries(Object.entries(obj(s.notes)).slice(0,100).filter(([k])=>/^[\w.-]{1,40}$/.test(k))
+    .map(([k,n])=>[k,{k:['wait','ok','no'].includes(obj(n).k)?n.k:'wait',t:str(obj(n).t)}]));
+  out.props=arr(s.props).map(p=>({...own(p),id:id(obj(p).id),pid:id(obj(p).pid),slot:str(obj(p).slot)}));
+  out.skin=SKINS.some(k=>k.id===s.skin)?s.skin:S.skin;
+  out.theme=THEMES.some(k=>k.id===s.theme)?s.theme:undefined;
+  out.sort=s.sort==null?s.sort:str(s.sort);out.code=s.code==null?s.code:str(s.code);out.preset=s.preset==null?s.preset:str(s.preset);out.ended=!!s.ended;
+  out.set=own(s.set);out.mg=s.mg==null?s.mg:own(s.mg);
+  return out};
 Net.apply=s=>{
+  s=Net.clean(s);
   const prev={};S.players.forEach(p=>p.fields.forEach(f=>{prev[p.id+'|'+f.label]=f.value}));
   const oldEv=new Set(Object.keys(S.events).map(k=>k+S.events[k].text));
   S.players=s.players||[];S.log=s.log||[];S.sort=s.sort;S.skin=s.skin;S.set=s.set;S.notes=s.notes||{};S.props=s.props||[];S.ended=!!s.ended;

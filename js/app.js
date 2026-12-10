@@ -3,7 +3,7 @@ const JOIN_ID=((location.hash||'').match(/[#&]j=([\w-]+)/)||[])[1]||'';
 const ROLE=JOIN_ID?'guest':'host';
 document.body.dataset.appRole=ROLE;
 const THEMES=[
- {id:'minuit',n:'Minuit',a:'#7c6cff',b:'#0f1226'},{id:'papier',n:'Papier',a:'#2f6fed',b:'#f3f1ec'},
+ {id:'minuit',n:'Minuit',a:'#6c5bf5',b:'#0f1226'},{id:'papier',n:'Papier',a:'#2f6fed',b:'#f3f1ec'},
  {id:'braise',n:'Braise',a:'#ff7a1a',b:'#17110e'},{id:'donjon',n:'Donjon',a:'#c0392b',b:'#2a2118'},
  {id:'neon',n:'Néon',a:'#00f0ff',b:'#07070f'},{id:'foret',n:'Forêt',a:'#4ade80',b:'#0e1a14'},
  {id:'ocean',n:'Océan',a:'#0891b2',b:'#eaf4f8'},{id:'bonbon',n:'Bonbon',a:'#e91e8c',b:'#fff0f6'}
@@ -257,7 +257,7 @@ $('#boardHost').addEventListener('click',e=>{const row=e.target.closest('.rowp')
 /* demandes */
 function renderReqs(){const box=$('#reqs');box.hidden=!S.reqs.length||S.set.guestMode!=='propose';if(box.hidden){box.innerHTML='';return}
   box.innerHTML='<h3>Demandes à valider ('+S.reqs.length+')</h3>'+S.reqs.map(q=>{const p=player(q.pid);
-    return `<div class="req" data-q="${q.id}"><div class="t">${esc(p?p.name:'?')} · ${esc(q.label)}<small>${q.from} → ${q.to} (saisi : ${esc(q.txt)})</small></div>
+    return `<div class="req" data-q="${q.id}"><div class="t">${esc(p?p.name:'?')} · ${esc(q.label)}<small>${+q.from} → ${+q.to} (saisi : ${esc(q.txt)})</small></div>
     <div class="row2"><button class="btn sm ok" data-yes>Valider</button><button class="btn sm no" data-no>Refuser</button></div></div>`}).join('')}
 $('#reqs').addEventListener('click',e=>{const el=e.target.closest('.req');if(!el)return;
   const q=S.reqs.find(q=>q.id===el.dataset.q);if(!q)return;
@@ -267,7 +267,7 @@ $('#reqs').addEventListener('click',e=>{const el=e.target.closest('.req');if(!el
 
 /* journal */
 function feedRow(e){return `<div class="jl"><span class="av sm" style="background:${e.color}">${esc(e.name[0].toUpperCase())}</span>
-  <div class="t"><b>${esc(e.name)}</b> <b class="${e.d>0?'pos':'neg'}">${e.d>0?'+':''}${e.d}</b> ${esc(e.label)}<small>${e.from} → ${e.to} · ${hhmmss(e.t)} · ${esc(e.src)}</small></div></div>`}
+  <div class="t"><b>${esc(e.name)}</b> <b class="${e.d>0?'pos':'neg'}">${e.d>0?'+':''}${+e.d}</b> ${esc(e.label)}<small>${+e.from} → ${+e.to} · ${hhmmss(e.t)} · ${esc(e.src)}</small></div></div>`}
 function renderJournal(){const k=S.jTab;
   document.querySelectorAll('[data-jt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.jt===k));
   let L=S.log;if(k==='gain')L=L.filter(e=>e.d>0);if(k==='perte')L=L.filter(e=>e.d<0);
@@ -282,12 +282,12 @@ document.querySelectorAll('[data-jt]').forEach(b=>b.onclick=()=>{S.jTab=b.datase
 /* fiches */
 function renderFiches(){
   $('#fiches').innerHTML=S.players.map(p=>`
-   <div class="card" data-p="${p.id}">
-    <div class="ch"><span class="av" style="background:${p.color};width:34px;height:34px">${esc(p.name[0].toUpperCase())}</span>
+   <div class="card" data-p="${esc(p.id)}">
+    <div class="ch"><span class="av" style="background:${esc(p.color)};width:34px;height:34px">${esc(p.name[0].toUpperCase())}</span>
       <input type="text" data-name value="${esc(p.name)}" aria-label="Nom du joueur"><button class="x" data-delp aria-label="Retirer ${esc(p.name)}" title="Retirer le joueur">🗑</button></div>
-    ${p.fields.map(f=>`<div class="fl" data-f="${f.id}">
+    ${p.fields.map(f=>`<div class="fl" data-f="${esc(f.id)}">
       <input type="text" data-label value="${esc(f.label)}" aria-label="Nom du champ">
-      <div class="stepper"><button data-d="-" aria-label="Retirer ${S.step}">−</button><span class="val">${f.value}</span><button data-d="+" aria-label="Ajouter ${S.step}">+</button></div>
+      <div class="stepper"><button data-d="-" aria-label="Retirer ${S.step}">−</button><span class="val">${+f.value}</span><button data-d="+" aria-label="Ajouter ${S.step}">+</button></div>
       <button class="x" data-delf aria-label="Supprimer le champ ${esc(f.label)}">×</button></div>`).join('')}
     <div><button class="btn sm" data-addf>+ Ajouter un champ</button></div>
    </div>`).join('');
@@ -371,7 +371,7 @@ function renderModal(){const m=S.modalQ[0],hc=$('#mH'),gc=$('#mG'),cont=S.set.gu
   if(!m){cont.innerHTML='';cont.dataset.k='';return}
   const me=player(S.me);if(cont===gc&&me&&me.hide){S.modalQ.shift();renderModal();return}
   if(cont.dataset.k===m.k)return;cont.dataset.k=m.k;
-  cont.innerHTML=`<div class="mb" role="dialog" aria-label="Événement"><div class="mk">${esc(m.text)}</div><div class="mn">${esc(m.name)}</div><div class="ms">${m.from} → ${m.to}</div><button class="btn pri" data-ok>OK</button></div>`;
+  cont.innerHTML=`<div class="mb" role="dialog" aria-label="Événement"><div class="mk">${esc(m.text)}</div><div class="mn">${esc(m.name)}</div><div class="ms">${+m.from} → ${+m.to}</div><button class="btn pri" data-ok>OK</button></div>`;
   clearTimeout(S.mt);S.mt=setTimeout(closeModal,6000)}
 function closeModal(){const m=S.modalQ.shift();if(m&&typeof Net!=='undefined')Net.seen.add(m.k);$('#mH').dataset.k='';$('#mG').dataset.k='';renderAll()}
 [$('#mH'),$('#mG')].forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('[data-ok]'))closeModal()}));
@@ -386,7 +386,7 @@ function renderGuest(){
   const box=$('#stats'),have=[...box.children].map(c=>c.dataset.l+'|'+c.dataset.p).join(),want=me.fields.map(f=>f.label+'|'+me.id).join();
   if(have!==want){box.innerHTML=me.fields.map(f=>`<div class="tile" data-l="${esc(f.label)}" data-p="${me.id}"><div class="l">${esc(f.label)}</div><div class="v num" data-v="0">0</div></div>`).join('')}
   me.fields.forEach((f,i)=>countTo(box.children[i].querySelector('.v'),f.value));
-  const n=S.notes[me.id];$('#gNote').innerHTML=n&&gm==='propose'?`<div class="note ${n.k}">${esc(n.t)}</div>`:'';
+  const n=S.notes[me.id];$('#gNote').innerHTML=n&&gm==='propose'?`<div class="note ${esc(n.k)}">${esc(n.t)}</div>`:'';
   $('#meSet').hidden=!S.set.rage;$('#gTitleRow').hidden=!S.set.rage||!S.set.allowCustom;
   $('#gHide').checked=!!me.hide;if(document.activeElement!==$('#gTitle'))$('#gTitle').value=me.title||'';
   const sel=gField,sig=me.id+me.fields.map(f=>f.id+f.label).join('|');
