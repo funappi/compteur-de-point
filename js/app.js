@@ -3,7 +3,7 @@ const JOIN_ID=((location.hash||'').match(/[#&]j=([\w-]+)/)||[])[1]||'';
 const ROLE=JOIN_ID?'guest':'host';
 document.body.dataset.appRole=ROLE;
 const THEMES=[
- {id:'minuit',n:'Minuit',a:'#7c6cff',b:'#0f1226'},{id:'papier',n:'Papier',a:'#2f6fed',b:'#f3f1ec'},
+ {id:'minuit',n:'Minuit',a:'#6c5bf5',b:'#0f1226'},{id:'papier',n:'Papier',a:'#2f6fed',b:'#f3f1ec'},
  {id:'braise',n:'Braise',a:'#ff7a1a',b:'#17110e'},{id:'donjon',n:'Donjon',a:'#c0392b',b:'#2a2118'},
  {id:'neon',n:'Néon',a:'#00f0ff',b:'#07070f'},{id:'foret',n:'Forêt',a:'#4ade80',b:'#0e1a14'},
  {id:'ocean',n:'Océan',a:'#0891b2',b:'#eaf4f8'},{id:'bonbon',n:'Bonbon',a:'#e91e8c',b:'#fff0f6'}

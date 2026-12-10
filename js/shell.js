@@ -6,7 +6,7 @@ $('#hGear').title=$('#gGear').title='Réglages';
 
 /* écran vide : première partie */
 $('#p-podium').insertAdjacentHTML('afterbegin',`<div class="empty" id="emptyBox" hidden>
-  <h3>Nouvelle partie</h3>
+  <h2>Nouvelle partie</h2>
   <p>Ajoutez les joueurs (d'autres se règlent dans l'onglet Joueurs). Un seul téléphone suffit : c'est vous qui comptez les points. Pour que les autres suivent sur leur téléphone, touchez l'icône de partage en haut.</p>
   <div class="row2"><input type="text" id="qName" placeholder="Nom du joueur" autocomplete="off" aria-label="Nom du joueur" maxlength="24"><button class="btn pri" id="qAdd" type="button">Ajouter</button></div>
   <div class="row2"><button class="chip" data-qp="points" type="button">Champ « Points »</button><button class="chip" data-qp="dnd" type="button">Donjons &amp; Dragons</button><button class="chip" id="qDemo" type="button">Charger un exemple</button></div>
@@ -38,7 +38,7 @@ renderInstall();
 POST.push(()=>{
   const empty=ROLE==='host'&&!S.players.length;
   $('#emptyBox').hidden=!(ROLE==='host'&&S.players.length<2);
-  $('#emptyBox h3').textContent=S.players.length?'Un deuxième joueur ?':'Nouvelle partie';
+  $('#emptyBox h2').textContent=S.players.length?'Un deuxième joueur ?':'Nouvelle partie';
   document.querySelectorAll('[data-qp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.qp===S.preset));
   if(S.tab==='opt'&&!S.set.shop)setTab('podium');
   hField.hidden=hField.options.length<2;
