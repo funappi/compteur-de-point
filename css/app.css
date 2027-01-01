@@ -80,7 +80,7 @@ body[data-app-role="guest"] .dev:not(.phone){display:none}
 .netbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 8px 24px -10px #000a}
 .netbar[hidden]{display:none}
 .empty{background:var(--panel2);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.empty h3{margin:0;font-family:var(--f-d);font-size:20px}
+.empty h2{margin:0;font-family:var(--f-d);font-size:20px}
 .empty p{margin:0;color:var(--mute);font-size:14px}
 .empty .row2{display:flex;gap:8px;flex-wrap:wrap}
 .empty input[type=text]{flex:1 1 140px;min-width:0;background:var(--bg)}

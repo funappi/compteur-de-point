@@ -1,7 +1,7 @@
 /* Plan : thèmes en haut, écran hôte (large) à gauche, écran invité (téléphone) à droite. */
 :root,[data-t="minuit"]{
   --bg:#0f1226; --panel:#181c3a; --panel2:#222750; --ink:#f1f2ff; --mute:#9aa0d0;
-  --acc:#7c6cff; --acc2:#ffd166; --line:#2d3366; --pos:#3ddc97; --neg:#ff5d73; --onacc:#fff;
+  --acc:#6c5bf5; --acc2:#ffd166; --line:#2d3366; --pos:#3ddc97; --neg:#ff5d73; --onacc:#fff;
   --f-d:'Bricolage Grotesque',system-ui,sans-serif; --f-b:'Figtree',system-ui,sans-serif;
   color-scheme:dark;
 }

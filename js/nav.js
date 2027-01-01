@@ -44,7 +44,7 @@ function renderModal(){const m=S.modalQ[0],hc=$('#mH'),gc=$('#mG'),cont=ROLE==='
   if(!m){cont.innerHTML='';cont.dataset.k='';return}
   const me=player(S.me);if(cont===gc&&me&&(me.hide||me.hideEv)){S.modalQ.shift();renderModal();return}
   if(cont.dataset.k===m.k)return;cont.dataset.k=m.k;
-  cont.innerHTML=`<div class="mb" role="dialog" aria-label="Événement"><div class="mk">${esc(m.text)}</div><div class="mn">${esc(m.name)}</div><div class="ms">${m.from} → ${m.to}</div><button class="btn pri" data-ok>OK</button></div>`;
+  cont.innerHTML=`<div class="mb" role="dialog" aria-label="Événement"><div class="mk">${esc(m.text)}</div><div class="mn">${esc(m.name)}</div><div class="ms">${+m.from} → ${+m.to}</div><button class="btn pri" data-ok>OK</button></div>`;
   clearTimeout(S.mt);S.mt=setTimeout(closeModal,6000)}
 
 /* sous le nom : les joueurs qui masquent les événements ne les voient pas */
