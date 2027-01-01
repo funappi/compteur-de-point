@@ -51,3 +51,11 @@ puis ouvrir http://localhost:8000 (le service worker demande http://localhost ou
 ## Suite prévue
 
 Paiement réel des options (Google Pay).
+
+## Licence
+
+Ce projet est distribué sous la licence [PolyForm Noncommercial 1.0.0](LICENSE) : utilisation, modification et partage libres pour tout **usage non commercial**.
+
+**Usage commercial : contacte-moi pour une licence séparée** — [Funappi](https://github.com/funappi).
+
+Made by [Funappi](https://github.com/orgs/funappi/repositories)
